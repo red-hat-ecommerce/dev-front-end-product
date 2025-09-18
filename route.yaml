@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: front-end-product
+  namespace: middleware
+spec:
+  to:
+    name: front-end-product
+    weight: 100
+    kind: Service
+  host: ecommerce-middleware.apps-crc.testing
+  path: /product
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+    termination: edge
